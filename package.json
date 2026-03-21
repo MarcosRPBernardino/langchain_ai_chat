@@ -6,17 +6,21 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "tsx app.tsx"
-  },
-  "dependencies": {
-    "@langchain/core": "^1.1.26",
-    "@langchain/openai": "^1.2.8",
-    "dotenv": "^17.3.1",
-    "langchain": "^1.2.25"
+    "app": "tsx app.tsx",
+    "dev": "concurrently -n api,web -c auto \"pnpm --filter @ai/api dev\" \"pnpm --filter @ai/web dev\""
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "tsx": "^4.0.0",
-    "typescript": "^5.0.0"
+    "concurrently": "^9.0.0",
+    "tsx": "^4.0.0"
+  },
+  "dependencies": {
+    "@langchain/community": "^1.1.24",
+    "@langchain/core": "^1.1.26",
+    "@langchain/langgraph": "^1.2.5",
+    "@langchain/openai": "^1.2.8",
+    "@tavily/core": "^0.7.2",
+    "dotenv": "^17.3.1",
+    "duck-duck-scrape": "^2.2.7",
+    "langchain": "^1.2.25"
   }
 }

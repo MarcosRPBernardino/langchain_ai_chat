@@ -1,11 +1,16 @@
-# LangChain AI Chat (Node + pnpm)
+# AI Chat (TypeScript GUI)
 
-Aplicação simples em Node.js usando LangChain para chamar um modelo de chat (ex.: OpenAI) e imprimir a resposta no console.
+Chat com interface web moderna (React + Tailwind) e backend Node (Express) que chama o modelo via LangChain.
 
 ## Requisitos
 
 - Node.js **>= 20**
 - pnpm
+
+## Estrutura
+
+- `apps/api`: API (Express) em TypeScript
+- `apps/web`: Frontend (React + Vite) em TypeScript
 
 ## Configuração
 
@@ -17,7 +22,7 @@ pnpm install
 
 2. Configure as variáveis de ambiente:
 
-- Crie um arquivo `.env` na raiz do projeto (você pode copiar de `.env-example`).
+- Crie um arquivo `.env` na raiz (você pode copiar de `.env-example`).
 - Defina sua chave:
 
 ```env
@@ -26,15 +31,19 @@ OPENAI_API_KEY=
 
 ## Executar
 
-Rode em modo desenvolvimento:
+Suba API + Web em modo desenvolvimento:
 
 ```bash
 pnpm dev
 ```
 
-O script executa `app.tsx` e imprime a resposta do modelo no terminal.
+## Endereços
+
+- Web: http://localhost:5173
+- API: http://localhost:3001
 
 ## Problemas comuns
 
 - **Erro 401/credenciais ausentes**: verifique se `OPENAI_API_KEY` está definido no `.env`.
-- **Erro 429 (Insufficient quota)**: sua conta/chave pode estar sem créditos ou com billing desativado. Verifique o plano/billing na OpenAI.
+- **Erro 429 (Insufficient quota)**: sua conta/chave pode estar sem créditos ou com billing desativado. Verifique o billing na OpenAI.
+- **Timeout**: pode ser rede/proxy ou timeout baixo. O backend já usa timeout maior, mas redes corporativas podem bloquear.
